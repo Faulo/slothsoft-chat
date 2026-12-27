@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.9] - 2026-12-27
+
 ### Changed
 
 - Require Farah 2.0.0-RC1 or newer in the 2.x series and use typed arguments for the fetch, pull, and push assets.
@@ -166,7 +168,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Initial release.
 
-[unreleased]: https://github.com/Faulo/slothsoft-chat/compare/1.1.8...HEAD
+[unreleased]: https://github.com/Faulo/slothsoft-chat/compare/1.1.9...HEAD
+[1.1.9]: https://github.com/Faulo/slothsoft-chat/compare/1.1.8...1.1.9
 [1.1.8]: https://github.com/Faulo/slothsoft-chat/compare/1.1.7...1.1.8
 [1.1.7]: https://github.com/Faulo/slothsoft-chat/compare/1.1.6...1.1.7
 [1.1.6]: https://github.com/Faulo/slothsoft-chat/compare/1.1.5...1.1.6
