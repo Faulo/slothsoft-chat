@@ -8,6 +8,8 @@ Chat Module
 
 A Farah module that renders a simple shoutbox.
 
+Requires Farah 2.0.0-RC1 or a later 2.x release.
+
 Minecraft RCON configuration
 ----------------------------
 

@@ -16,5 +16,9 @@ class PushParameterFilter extends AbstractMapParameterFilter {
             'type' => new FileNameSanitizer('message')
         ];
     }
+    
+    public function bindArguments(array $sanitized): PushArguments {
+        return new PushArguments($sanitized['name']);
+    }
 }
 

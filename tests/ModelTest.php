@@ -38,7 +38,7 @@ final class ModelTest extends TestCase {
     }
     
     /** @return iterable<string, array{array<string, string>, list<string>}> */
-    public function missingRconConfigurationProvider(): iterable {
+    public static function missingRconConfigurationProvider(): iterable {
         yield 'all unset' => [[], ['MINECRAFT_RCON_ADDRESS', 'MINECRAFT_RCON_PORT', 'MINECRAFT_RCON_PASSWORD']];
         yield 'address unset' => [['MINECRAFT_RCON_PORT' => '25575', 'MINECRAFT_RCON_PASSWORD' => 'secret'], ['MINECRAFT_RCON_ADDRESS']];
         yield 'port unset' => [['MINECRAFT_RCON_ADDRESS' => 'localhost', 'MINECRAFT_RCON_PASSWORD' => 'secret'], ['MINECRAFT_RCON_PORT']];

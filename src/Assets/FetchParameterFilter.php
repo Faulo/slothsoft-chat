@@ -17,5 +17,9 @@ class FetchParameterFilter extends AbstractMapParameterFilter {
             'chat-duration' => new IntegerSanitizer(1)
         ];
     }
+    
+    public function bindArguments(array $sanitized): FetchArguments {
+        return new FetchArguments($sanitized['chat-database'], $sanitized['chat-duration']);
+    }
 }
 

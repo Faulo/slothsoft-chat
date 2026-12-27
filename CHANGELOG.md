@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Require Farah 2.0.0-RC1 or newer in the 2.x series and use typed arguments for the fetch, pull, and push assets.
+
 ## [1.1.8] - 2026-11-23
 
 ### Changed
