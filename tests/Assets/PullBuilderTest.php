@@ -1,7 +1,9 @@
 <?php
 declare(strict_types = 1);
+
 namespace Slothsoft\Chat\Assets;
 
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -9,11 +11,14 @@ use PHPUnit\Framework\TestCase;
  *
  * @see PullBuilder
  *
+ * @internal
+ *
  * @todo auto-generated
  */
 final class PullBuilderTest extends TestCase {
     
+    #[Test]
     public function testClassExists(): void {
-        $this->assertTrue(class_exists(PullBuilder::class), "Failed to load class 'Slothsoft\Chat\Assets\PullBuilder'!");
+        $this->assertTrue(class_exists(PullBuilder::class), 'Failed to load class ' . PullBuilder::class . '.');
     }
 }

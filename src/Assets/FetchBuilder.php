@@ -3,18 +3,17 @@ declare(strict_types = 1);
 
 namespace Slothsoft\Chat\Assets;
 
+use DOMDocument;
 use Slothsoft\Chat\Model;
 use Slothsoft\Core\Calendar\Seconds;
 use Slothsoft\Core\DBMS\DatabaseException;
-use Slothsoft\Core\IO\Writable\Delegates\DOMWriterFromElementDelegate;
+use Slothsoft\Core\IO\Writable\Delegates\DOMWriterFromDocumentDelegate;
 use Slothsoft\Farah\FarahUrl\FarahUrlArguments;
 use Slothsoft\Farah\Module\Asset\AssetArgumentsInterface;
 use Slothsoft\Farah\Module\Asset\AssetInterface;
 use Slothsoft\Farah\Module\Asset\ExecutableBuilderStrategy\ExecutableBuilderStrategyInterface;
 use Slothsoft\Farah\Module\Executable\ExecutableStrategies;
 use Slothsoft\Farah\Module\Executable\ResultBuilderStrategy\DOMWriterResultBuilder;
-use DOMDocument;
-use DOMElement;
 
 class FetchBuilder implements ExecutableBuilderStrategyInterface {
     
@@ -37,10 +36,14 @@ class FetchBuilder implements ExecutableBuilderStrategyInterface {
         } catch (DatabaseException $e) {
         }
         
-        $writer = function (DOMDocument $targetDoc) use ($chat, $start, $end): DOMElement {
-            return $chat->getRangeNode($start, $end, $targetDoc);
-        };
-        $resultBuilder = new DOMWriterResultBuilder(new DOMWriterFromElementDelegate($writer), 'fetch.xml');
+        $url = $context->createRealUrl($args);
+        $writer = new DOMWriterFromDocumentDelegate(static function () use ($chat, $start, $end, $url): DOMDocument {
+            $document = new DOMDocument();
+            $document->documentURI = (string) $url;
+            $document->appendChild($chat->getRangeNode($start, $end, $document));
+            return $document;
+        });
+        $resultBuilder = new DOMWriterResultBuilder($writer, 'fetch.xml');
         return new ExecutableStrategies($resultBuilder);
     }
 }

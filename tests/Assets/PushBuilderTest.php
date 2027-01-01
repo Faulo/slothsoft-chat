@@ -4,6 +4,7 @@ declare(strict_types = 1);
 namespace Slothsoft\Chat\Assets;
 
 use GuzzleHttp\Psr7\ServerRequest;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use Slothsoft\Core\DBMS\Client;
 use Slothsoft\Farah\FarahUrl\FarahUrl;
@@ -22,7 +23,7 @@ final class PushBuilderTest extends TestCase {
         $this->assertTrue(class_exists(PushBuilder::class), "Failed to load class 'Slothsoft\Chat\Assets\PushBuilder'!");
     }
     
-    /** @runInSeparateProcess */
+    #[RunInSeparateProcess]
     public function testPushConsumesTheMessageAndReturnsNoContent(): void {
         putenv(Client::ENV_CONNECTION_PASSWORD);
         putenv(Client::ENV_CONNECTION_PASSWORD_FILE);

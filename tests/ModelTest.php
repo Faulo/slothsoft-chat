@@ -3,6 +3,8 @@ declare(strict_types = 1);
 
 namespace Slothsoft\Chat;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Slothsoft\Core\DBMS\Client;
@@ -48,14 +50,16 @@ final class ModelTest extends TestCase {
     }
     
     /**
-     * @dataProvider missingRconConfigurationProvider
-     * @runInSeparateProcess
      * @param array<string, string> $environment
      * @param list<string> $missing
      */
+    #[DataProvider('missingRconConfigurationProvider')]
+    #[RunInSeparateProcess]
     public function testMinecraftInsertListsAllMissingRconSettings(array $environment, array $missing): void {
         foreach (['MINECRAFT_RCON_ADDRESS', 'MINECRAFT_RCON_PORT', 'MINECRAFT_RCON_PASSWORD'] as $name) {
-            putenv(array_key_exists($name, $environment) ? $name . '=' . $environment[$name] : $name);
+            putenv(array_key_exists($name, $environment)
+                ? $name . '=' . $environment[$name]
+                : $name);
         }
         $model = new class('chat', 'minecraft_log') extends Model {
             public function init(): void {
@@ -73,9 +77,7 @@ final class ModelTest extends TestCase {
         $model->insert('Hello', 123, '127.0.0.1');
     }
     
-    /**
-     * @runInSeparateProcess
-     */
+    #[RunInSeparateProcess]
     public function testRegularChatDoesNotRequireRconSettings(): void {
         foreach (['MINECRAFT_RCON_ADDRESS', 'MINECRAFT_RCON_PORT', 'MINECRAFT_RCON_PASSWORD'] as $name) {
             putenv($name);

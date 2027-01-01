@@ -1,8 +1,10 @@
 <?php
 declare(strict_types = 1);
+
 namespace Slothsoft\Chat\API;
 
 use GuzzleHttp\Psr7\ServerRequest;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use Slothsoft\Farah\FarahUrl\FarahUrl;
 use Slothsoft\Farah\Module\Module;
@@ -10,12 +12,11 @@ use Slothsoft\Farah\RequestStrategy\LookupAssetStrategy;
 
 final class PullStreamingTest extends TestCase {
     
-    /**
-     * @runInSeparateProcess
-     */
+    #[RunInSeparateProcess]
     public function testPullResponsePreservesStreamingAndStartsImmediately(): void {
         $url = FarahUrl::createFromReference('farah://slothsoft@chat/data/sse/pull?name=slothsoft&lastId=');
         $result = Module::resolveToResult($url);
+        $this->assertSame($result, Module::resolveToResult($url->withFragment('xml')));
         $this->assertFalse($result->lookupIsBufferable());
         $this->assertSame('text/event-stream', $result->lookupMimeType());
         

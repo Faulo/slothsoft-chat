@@ -8,7 +8,7 @@ Chat Module
 
 A Farah module that renders a simple shoutbox.
 
-Requires Farah 2.0.0-RC1 or a later 2.x release.
+Chat requires PHP 8.2 or newer. Composer installs Farah (`^2.1`), Core (`^1.18`) and SSE (`^1.12.3`) automatically.
 
 Minecraft RCON configuration
 ----------------------------

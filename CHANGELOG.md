@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Require Farah 2.x from 2.1.0 and Core 1.x from 1.18.0.
+- Use PHPUnit attributes to preserve process isolation and data provider coverage across PHPUnit 10–13.
+
+### Fixed
+
+- Require SSE 1.12.3 or later in the 1.x series so the chat pull endpoint can serve events with Farah 2.1.
+- Set the fetch XML document URI to its canonical Farah URL, including normalized query arguments.
+
 ## [1.1.9] - 2026-12-27
 
 ### Changed
